@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Task Manager</title>
+  <link rel="stylesheet" href="../static/css/task.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Task Manager</h1>
+
+    <form action="/add" method="POST" class="task-form">
+      <input type="text" name="title" placeholder="Enter task..." required>
+      <button type="submit">Add Task</button>
+    </form>
+
+    <div class="filters">
+      <a href="/?filter=all" class="{% if filter_type == 'all' %}active{% endif %}">All</a>
+      <a href="/?filter=pending" class="{% if filter_type == 'pending' %}active{% endif %}">Pending</a>
+      <a href="/?filter=completed" class="{% if filter_type == 'completed' %}active{% endif %}">Completed</a>
+    </div>
+
+    <ul class="task-list">
+      {% for task in tasks %}
+      <li class="{% if task.completed %}done{% endif %}">
+        <span>{{ task.title }}</span>
+        <div class="actions">
+          {% if not task.completed %}
+          <a href="/complete/{{ task.id }}" class="complete-btn">Complete</a>
+          {% endif %}
+          <a href="/delete/{{ task.id }}" class="delete-btn">Delete</a>
+        </div>
+      </li>
+      {% else %}
+      <p>No tasks found.</p>
+      {% endfor %}
+    </ul>
+  </div>
+</body>
+</html>

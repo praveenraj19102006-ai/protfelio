@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Expense Tracker</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/task.css') }}">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="container3">
+    <h1 class="trac">Expense Tracker</h1>
+
+    <div class="summary">
+      <div class="card income">Income: ₹{{ income }}</div>
+      <div class="card expense">Expense: ₹{{ expense }}</div>
+      <div class="card balance">Balance: ₹{{ balance }}</div>
+    </div>
+
+    <form action="{{ url_for('add_transaction') }}" method="POST" class="expense-form">
+      <input type="text" name="title" placeholder="Title" required>
+      <input type="number" step="0.01" name="amount" placeholder="Amount" required>
+      <input type="text" name="category" placeholder="Category" required>
+
+      <select name="type" required>
+        <option value="">Select Type</option>
+        <option value="income">Income</option>
+        <option value="expense">Expense</option>
+      </select>
+
+      <button type="submit">Add</button>
+    </form>
+
+    <h2 class="tracki">Monthly Overview</h2>
+    <canvas
+      id="expenseChart"
+      data-labels='{{ chart_labels | tojson | safe }}'
+      data-income='{{ income_data | tojson | safe }}'
+      data-expense='{{ expense_data | tojson | safe }}'>
+    </canvas>
+
+    <h2>Transactions</h2>
+    <table>
+      <tr>
+        <th>Title</th>
+        <th>Amount</th>
+        <th>Category</th>
+        <th>Type</th>
+        <th>Action</th>
+      </tr>
+
+      {% for tx in transactions %}
+      <tr>
+        <td>{{ tx.title }}</td>
+        <td>₹{{ tx.amount }}</td>
+        <td>{{ tx.category }}</td>
+        <td>{{ tx.type }}</td>
+        <td>
+          <a href="{{ url_for('delete_transaction', tx_id=tx.id) }}">Delete</a>
+        </td>
+      </tr>
+      {% endfor %}
+    </table>
+  </div>
+
+  <script>
+    const chartCanvas = document.getElementById("expenseChart");
+
+    const labels = JSON.parse(chartCanvas.dataset.labels);
+    const incomeData = JSON.parse(chartCanvas.dataset.income);
+    const expenseData = JSON.parse(chartCanvas.dataset.expense);
+
+    const ctx = chartCanvas.getContext("2d");
+
+    new Chart(ctx, {
+      type: "bar",
+      data: {
+        labels: labels,
+        datasets: [
+          {
+            label: "Income",
+            data: incomeData,
+            backgroundColor: "#22c55e"
+          },
+          {
+            label: "Expense",
+            data: expenseData,
+            backgroundColor: "#ef4444"
+          }
+        ]
+      }
+    });
+  </script>
+</body>
+</html>

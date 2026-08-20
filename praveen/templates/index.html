@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vishal.B | Flask Portfolio</title>
+  <link rel="stylesheet" href="../static/css/style.css">
+
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="logo">Praveen</div>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+
+  <!-- Hero -->
+  <section class="hero" id="home">
+    <div class="hero-left">
+      <p class="tag">Python Flask Developer</p>
+      <h1>Hi, I'm <span>Praveen</span></h1>
+      <h2>I build <span id="typing">Python  project</span></h2>
+      <p class="hero-text">
+        I create modern web applications using Python, Flask, HTML, CSS and JavaScript.
+        I’m building full-stack projects to become job-ready as a developer.
+      </p>
+      <p class="hero-text"></p>
+
+      <div class="hero-buttons">
+        <a href="#projects" class="btn primary">View Projects</a>
+        <a href="#contact" class="btn secondary">Hire Me</a>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <div class="profile-card">
+        <div class="circle"></div>
+        <h3>Flask + Python</h3>
+        <p>Backend + Frontend Portfolio</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section class="section" id="about">
+    <h2 class="section-title">About Me</h2>
+    <div class="about-box">
+      <p>
+        I'm a beginner full-stack developer focused on building practical web applications.
+        My stack includes Python, Flask, HTML, CSS, JavaScript and React basics.
+        I enjoy creating clean UI, backend logic and real-world projects.
+      </p>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section class="section" id="skills">
+    <h2 class="section-title">Skills</h2>
+    <div class="skills-grid">
+      <div class="skill-card">Python</div>
+      <div class="skill-card">Reactjs</div>
+      <div class="skill-card">Flask</div>
+      <div class="skill-card">HTML5</div>
+      <div class="skill-card">CSS3</div>
+      <div class="skill-card">JavaScript</div>
+      <div class="skill-card">SQLite</div>
+      <div class="skill-card">Git / GitHub</div>
+      <div class="skill-card">Responsive Design</div>
+    </div>
+  </section>
+
+  <!-- Projects -->
+
+  <section class="section" id="projects">
+    <h2 class="section-title">Projects</h2>
+    <div class="project-grid">
+      {% for project in projects %}
+      <a href="{{project.url}}">
+      <div class="project-card">
+        <h3>{{ project.title }}</h3>
+        <p>{{ project.desc }}</p>
+        <span>{{ project.tech }}</span>
+
+      </div></a>
+      {% endfor %}
+    </div>
+  </section>
+{% with messages = get_flashed_messages() %}
+  {% if messages %}
+    <div class="flash-box">
+      {% for message in messages %}
+        <p>{{ message }}</p>
+      {% endfor %}
+    </div>
+  {% endif %}
+{% endwith %}
+
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>© 2026 Vishal | Built with Flask, HTML, CSS and JavaScript</p>
+  </footer>
+    <script src="../js/scripts.js"></script>
+</body>
+</html>
